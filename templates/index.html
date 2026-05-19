@@ -1,126 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>CyberWar: Alex</title>
+    <title>CyberWar: Alex - 战术控制中心</title>
     <style>
+        /* ==========================================
+           1. 全局样式与赛博朋克主题变量
+           ========================================== */
         body {
-            background-color: #070a0f;
-            color: #4af626;
-            font-family: "Courier New", Courier, monospace;
+            background-color: #05080c;
+            color: #4af626; /* 经典黑客荧光绿 */
+            font-family: "Courier New", Courier, monospace, "微软雅黑";
             margin: 0;
             padding: 20px;
             display: flex;
             justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
         }
 
+        /* 三列主网格布局 */
         .game-container {
             display: grid;
-            grid-template-columns: 250px 700px 250px;
+            grid-template-columns: 280px 720px 280px;
             gap: 20px;
-            max-width: 1250px;
+            width: 1300px;
+            max-width: 100%;
         }
 
+        /* 侧边栏及组件通用外框 */
         .sidebar {
             border: 1px solid #1f4216;
-            background-color: #040608;
-            padding: 15px;
-            box-shadow: 0 0 10px #4af62622;
+            background-color: #020406;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(74, 246, 38, 0.15);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            box-sizing: border-box;
         }
+
         .sidebar-title {
             text-align: center;
             border-bottom: 1px dashed #4af626;
             padding-bottom: 10px;
             margin-bottom: 15px;
             font-weight: bold;
+            font-size: 1.1em;
             letter-spacing: 2px;
         }
-        .skill-item, .boss-item { margin-bottom: 15px; font-size: 0.9em; }
-        .skill-name { color: #00A2FF; font-weight: bold; }
-        .boss-name { color: #FF3333; font-weight: bold; }
-        .highlight { color: #FFCC00; }
 
+        /* 中间核心主屏幕 */
         .main-screen {
             border: 2px solid #4af626;
-            padding: 20px;
-            background-color: #000;
-            box-shadow: 0 0 20px #4af62644;
+            padding: 25px;
+            background-color: #000000;
+            box-shadow: 0 0 25px rgba(74, 246, 38, 0.3);
             display: flex;
             flex-direction: column;
-            height: 550px; /* 强制主屏幕固定高度 */
+            height: 600px;
             box-sizing: border-box;
+            position: relative;
         }
 
-        .center-content { text-align: center; margin: auto; width: 100%; }
-        .game-title { font-size: 3em; margin-bottom: 10px; text-shadow: 0 0 10px #4af626; }
+        /* ==========================================
+           2. 独立屏幕内容样式 (菜单/剧情/基地)
+           ========================================== */
+        .center-content {
+            text-align: center;
+            margin: auto;
+            width: 100%;
+        }
+        .game-title {
+            font-size: 3.5em;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px #4af626;
+            font-weight: bold;
+        }
 
-        /* 【UI修复】为介绍框设置固定高度和滚动条 */
+        /* 剧情介绍框固定大小，支持内部滚动 */
         .intro-text {
             font-size: 1.1em;
-            line-height: 1.6;
+            line-height: 1.7;
             text-align: left;
             margin: 20px auto;
-            height: 280px;
-            width: 85%;
+            height: 300px;
+            width: 90%;
             overflow-y: auto;
             padding: 15px;
-            background-color: #030406;
+            background-color: #030508;
             border: 1px solid #1f4216;
         }
 
-        .menu-btn {
-            background: transparent; color: #4af626; border: 2px solid #4af626;
-            padding: 15px 30px; font-size: 1.2em; cursor: pointer;
-            margin: 10px; font-family: inherit; font-weight: bold;
-            transition: all 0.3s;
+        /* 统一的赛博朋克按钮风格 */
+        .menu-btn, .action-btn {
+            background: transparent;
+            color: #4af626;
+            border: 2px solid #4af626;
+            padding: 12px 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 8px;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.2s;
         }
-        .menu-btn:hover:not(:disabled) { background: #4af626; color: #000; }
-        .menu-btn:disabled { border-color: #333; color: #555; cursor: not-allowed; }
-
-        .header { display: flex; justify-content: space-between; border-bottom: 1px dashed #4af626; padding-bottom: 10px; margin-bottom: 15px; }
-
-        /* 战斗日志框本来就有 height 和 overflow-y，保持不变 */
-        .log-screen { flex-grow: 1; height: 350px; overflow-y: auto; padding: 10px; margin-bottom: 20px; border: 1px solid #1f4216; }
-        .log-line { margin: 4px 0; line-height: 1.4; }
-        .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-        .btn {
-            background-color: #111; color: #4af626; border: 1px solid #4af626;
-            padding: 12px; cursor: pointer; font-family: inherit; font-weight: bold;
+        .menu-btn:hover:not(:disabled), .action-btn:hover:not(:disabled) {
+            background: #4af626;
+            color: #000;
+            box-shadow: 0 0 10px #4af626;
         }
-        .btn:hover { background-color: #4af626; color: #000; }
+        .menu-btn:disabled {
+            border-color: #223322;
+            color: #225522;
+            cursor: not-allowed;
+        }
+
+        /* ==========================================
+           3. 战斗模式与数值面板样式
+           ========================================== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #1f4216;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        .status-block { font-size: 0.95em; line-height: 1.4; }
+        .stat-line { margin: 2px 0; }
+
+        /* 经典理智/行动点数表现（亮绿色小方块） */
+        .sanity-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #4af626;
+            margin-right: 5px;
+            box-shadow: 0 0 5px #4af626;
+        }
+        .sanity-dot.empty {
+            background-color: #223322;
+            box-shadow: none;
+        }
+
+        /* 核心日志屏幕：高度锁定，支持精准内部垂直滚动 */
+        .log-screen {
+            flex-grow: 1;
+            height: 320px;
+            overflow-y: auto;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #1f4216;
+            background-color: #010203;
+        }
+        .log-line { margin: 5px 0; line-height: 1.5; font-size: 0.95em; }
+
+        /* 前端颜色隔离与高亮规则 */
+        .log-player { color: #00A2FF; }  /* 玩家操作：深邃蓝 */
+        .log-enemy { color: #FF3333; }   /* 敌方反击：警报红 */
+        .log-system { color: #FFCC00; }  /* 系统通告：警告黄 */
+
+        .battle-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ==========================================
+           4. 技能与图鉴交互列表样式
+           ========================================== */
+        .list-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+        .list-item {
+            border: 1px solid #112211;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #05080c;
+            font-size: 0.85em;
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .sm-btn {
+            padding: 2px 6px;
+            font-size: 0.8em;
+            background: transparent;
+            color: #4af626;
+            border: 1px solid #4af626;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .sm-btn:hover { background: #4af626; color: #000; }
+        .sm-btn.danger { color: #FF3333; border-color: #FF3333; }
+        .sm-btn.danger:hover { background: #FF3333; color: #000; }
+
+        /* 进度条样式 */
+        .exp-bar-bg {
+            background-color: #112211;
+            width: 100%;
+            height: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .exp-bar-fill {
+            background-color: #00A2FF;
+            height: 100%;
+            transition: width 0.3s;
+        }
     </style>
 </head>
 <body>
 
 <div class="game-container">
+
     <div class="sidebar">
-        <div class="sidebar-title">>>> AI 协议库</div>
+        <div class="sidebar-title">>>> Alex 核心库</div>
         {% if state.player %}
-            {% for key, skill in state.player.skills.items() %}
-            <div class="skill-item">
-                <div class="skill-name">[{{ skill.name }}]</div>
-                <div>消耗: {{ skill.mp_cost }} MP</div>
-                <div style="color: #888;">{{ skill.desc }}</div>
+            <div style="margin-bottom: 15px; font-size: 0.9em;">
+                <div>安全授权等级: <span style="color: #00A2FF; font-weight: bold;">Lv.{{ state.player.level }}</span></div>
+                <div style="color: #888;">EXP: {{ state.player.exp }} / {{ state.player.level * 100 }}</div>
+                <div class="exp-bar-bg">
+                    <div class="exp-bar-fill" style="width: {{ (state.player.exp / (state.player.level * 100)) * 100 }}%;"></div>
+                </div>
+                <div style="margin-top: 5px; color: #888;">
+                    插槽负载: {{ state.player.equipped_skills | length }} / {{ state.player.max_skill_slots }}
+                </div>
             </div>
-            {% endfor %}
-            <div class="skill-item" style="border-top: 1px dashed #333; padding-top: 10px;">
-                <div class="highlight">[应急补丁]</div>
-                <div style="color: #888;">一次性道具，恢复大量完整度。</div>
+
+            <div style="font-weight: bold; margin-bottom: 5px; font-size: 0.9em; color: #FFCC00;">[ 逆向编译协议库 ]</div>
+            <div class="list-container">
+                {% for s_id in state.player.unlocked_skills %}
+                    {% set skill = skill_db[s_id] %}
+                    <div class="list-item">
+                        <div class="item-header">
+                            <span style="color: #00A2FF;">{{ skill.name }}</span>
+                            {% if s_id in state.player.equipped_skills %}
+                                <form action="/equip_skill" method="POST" style="margin:0;">
+                                    <input type="hidden" name="skill_id" value="{{ s_id }}">
+                                    <button type="submit" name="action" value="unequip" class="sm-btn danger">卸载</button>
+                                </form>
+                            {% else %}
+                                <form action="/equip_skill" method="POST" style="margin:0;">
+                                    <input type="hidden" name="skill_id" value="{{ s_id }}">
+                                    <button type="submit" name="action" value="equip" class="sm-btn"
+                                        {% if state.player.equipped_skills | length >= state.player.max_skill_slots or state.screen == 'battle' %}disabled{% endif %}>装配</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                        <div style="color: #888; font-size: 0.9em; margin-top: 2px;">消耗: {{ skill.mp_cost }} MP | {{ skill.desc }}</div>
+                    </div>
+                {% endfor %}
             </div>
         {% else %}
-            <div style="text-align: center; color: #555;">[等待系统上线]</div>
+            <div style="text-align: center; color: #335533; margin: auto;">[ 等待系统矩阵上线 ]</div>
         {% endif %}
     </div>
 
     <div class="main-screen">
+
         {% if state.screen == 'menu' %}
         <div class="center-content">
             <div class="game-title">CyberWar: Alex</div>
-            <div style="color: #888; margin-bottom: 50px;">MediShield Security Simulation v1.0</div>
+            <div style="color: #335533; margin-bottom: 60px; letter-spacing: 4px;">MediShield Core AI Interface</div>
             <form action="/menu_action" method="POST">
-                <button type="submit" name="action" value="new_game" class="menu-btn">新建防御任务 (New Game)</button><br>
+                <button type="submit" name="action" value="new_game" class="menu-btn">加载全新安全阵列 (New Game)</button><br>
                 <button type="submit" name="action" value="load_game" class="menu-btn" {% if not has_save %}disabled{% endif %}>
-                    提取记忆核心 (Load Game)
+                    同步历史记忆核心 (Load Game)
                 </button>
             </form>
         </div>
@@ -128,77 +282,143 @@
 
         {% if state.screen == 'intro' %}
         <div class="center-content">
-            <div class="sidebar-title">系统引导记录</div>
+            <div class="sidebar-title">Alex 固件初始化引导</div>
             <div class="intro-text" id="intro-box">
-                <span class="typewriter-text" data-text="> 引导序列启动...\n> 年份: 2026。\n> 在这个时代，医疗健康数据已成为暗网上最具价值的货币。\n> 欢迎上线，ALEX (Advanced Logic Extraction & eXecution)。\n> 你是 MediShield 公司的最高级人工智能防御系统。\n> 你的核心指令：守护数千万患者的生物识别数据。\n> [警告]：检测到外部防火墙存在多个零日漏洞 (Zero-day exploits) 正在被利用。\n> 敌对实体正在逼近。\n> 保护患者。清除威胁。祝你好运，Alex。"></span>
+                <span class="typewriter-text" data-text="> 引导序列启动...\n> 当前年份: 2026。\n> 在本世代，医疗物联网(IoMT)数据已沦为暗网交易所最火热的筹码。\n> 欢迎上线，ALEX (Advanced Logic Extraction & eXecution)。\n> 你是由 MediShield 医疗安全机构部署的最高阶战略防御系统。\n> 你的核心指令：誓死守护底层数据库中数千万患者的生物高维加密特征。\n> [核心警报]：外部网关检测到零日漏洞(Zero-day)的大规模非法利用。\n> 敌对恶意代码洪流正全面涌向防御外壳。\n> 锁死端口。清除威胁。祝你好运，Alex。"></span>
             </div>
-            <form action="/start_battle" method="POST">
-                <button type="submit" class="menu-btn" id="start-btn" style="display: none;">[ 初始化防线 ]</button>
+            <form action="/skip_intro" method="POST">
+                <button type="submit" class="menu-btn" id="start-btn" style="display: none;">[ 构建端口防御阵列 ]</button>
             </form>
+        </div>
+        {% endif %}
+
+        {% if state.screen == 'hub' %}
+        <div class="center-content">
+            <div class="game-title" style="font-size: 2.2em; margin-bottom: 10px;">安全控制中心 (HUB)</div>
+            <p style="color: #888; margin-bottom: 30px;">威胁清洗完毕。Alex 处于挂起待机状态。请在左侧调整协议，或在右侧选择反向追踪目标。</p>
+            <div style="border: 1px dashed #1f4216; padding: 20px; display: inline-block; background-color: #030508;">
+                <div style="color: #00A2FF; font-weight: bold; margin-bottom: 8px;">[ 当前作战配置 ]</div>
+                {% for s_id in state.player.equipped_skills %}
+                    <span style="border: 1px solid #00A2FF; padding: 3px 8px; margin: 0 5px; font-size: 0.9em;">
+                        {{ skill_db[s_id].name }}
+                    </span>
+                {% else %}
+                    <span style="color: #FF3333;">未装备任何作协议！请在左侧装配。</span>
+                {% endfor %}
+            </div>
         </div>
         {% endif %}
 
         {% if state.screen == 'battle' %}
         <div class="header">
-            <div>
+            <div class="status-block" style="color: #00A2FF;">
                 <div style="font-weight: bold; font-size: 1.1em;">[ 玩家 : {{ state.player.name }} ]</div>
-                <div>HP: {{ state.player.hp | int }} / {{ state.player.max_hp }}</div>
-                <div>MP: {{ state.player.mp }} / {{ state.player.max_mp }}</div>
+                <div class="stat-line">完整度(HP): {{ state.player.hp | int }} / {{ state.player.max_hp }}</div>
+                <div class="stat-line">算力值(MP): {{ state.player.mp }} / {{ state.player.max_mp }}</div>
+                <div class="stat-line" style="color: #888;">基础ATK: {{ state.player.attack }} | 基础DEF: {{ state.player.defense }}</div>
             </div>
-            <div style="text-align: right;">
-                <div class="boss-name">[ 目标 : {{ state.enemy.name if state.enemy.is_alive() else '已清除' }} ]</div>
-                <div class="boss-name">完整度: {{ state.enemy.hp | int if state.enemy.hp > 0 else 0 }}</div>
+            <div style="text-align: center; margin-top: 10px;">
+                <div style="font-size: 0.8em; color: #FFCC00; margin-bottom: 4px; font-weight: bold;">理智阈值 (AP)</div>
+                <div>
+                    {% for i in range(state.player.max_sanity) %}
+                        <span class="sanity-dot {% if i >= state.player.sanity %}empty{% endif %}"></span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="status-block" style="text-align: right; color: #FF3333;">
+                <div style="font-weight: bold; font-size: 1.1em;">[ 入侵源 : {{ state.enemy.name if state.enemy.is_alive() else 'WIPED' }} ]</div>
+                <div class="stat-line">核心完整度: {{ state.enemy.hp | int if state.enemy.hp > 0 else 0 }} / {{ state.enemy.max_hp }}</div>
+                <div class="stat-line" style="color: #888;">入侵ATK: {{ state.enemy.attack }} | 坚固DEF: {{ state.enemy.defense }}</div>
             </div>
         </div>
 
         <div class="log-screen" id="logBox">
             {% for log in old_logs %}
-                <div class="log-line">{{ log }}</div>
+                <div class="log-line log-{{ log.role }}">{{ log.text }}</div>
             {% endfor %}
-
             {% for log in latest_logs %}
-                <div class="log-line typewriter-text" data-text="{{ log }}"></div>
+                <div class="log-line log-{{ log.role }} typewriter-text" data-text="{{ log.text }}"></div>
             {% endfor %}
         </div>
 
-        <form action="/action" method="POST" class="controls">
-            <button type="submit" name="action_code" value="1" class="btn">1. 追踪查杀</button>
-            <button type="submit" name="action_code" value="2" class="btn">2. 流量过滤</button>
-            <button type="submit" name="action_code" value="3" class="btn">3. 沙箱隔离</button>
-            <button type="submit" name="action_code" value="patch" class="btn" style="border-color: #FFCC00; color: #FFCC00;">
-                P. 修复补丁 (余: {{ state.player.inventory['patch']['count'] }})
-            </button>
-        </form>
+        <div class="battle-controls">
+            {% if state.battle_status == 'active' %}
+                <form action="/battle_action" method="POST" style="display: contents;">
+                    {% for s_id in state.player.equipped_skills %}
+                        {% set skill = skill_db[s_id] %}
+                        <button type="submit" name="action_code" value="{{ s_id }}" class="btn"
+                            {% if state.player.sanity <= 0 or state.player.mp < skill.mp_cost %}disabled{% endif %}>
+                            {{ skill.name }} ({{ skill.mp_cost }}M)
+                        </button>
+                    {% endfor %}
+                    <button type="submit" name="action_code" value="patch" class="btn" style="border-color: #FFCC00; color: #FFCC00;"
+                        {% if state.player.sanity <= 0 or state.player.inventory['patch']['count'] <= 0 %}disabled{% endif %}>
+                        P. 修复补丁 (余: {{ state.player.inventory['patch']['count'] }})
+                    </button>
+                </form>
+
+                <form action="/end_turn" method="POST" style="margin: 0;">
+                    <button type="submit" class="btn" style="border-color: #ffffff; color: #ffffff;">[ 交付周期数据/结束回合 ]</button>
+                </form>
+            {% else %}
+                <form action="/return_to_hub" method="POST" style="margin: 0;">
+                    <button type="submit" class="menu-btn" style="border-color: #FFCC00; color: #FFCC00;">[ 战术断开连接 / 返回基地 ]</button>
+                </form>
+            {% endif %}
+        </div>
         {% endif %}
     </div>
 
     <div class="sidebar">
-        <div class="sidebar-title">>>> 威胁情报库</div>
-        {% if state.enemy and state.screen == 'battle' %}
-            <div class="boss-item">
-                <div class="boss-name">名称: {{ state.enemy.name }}</div>
-                <div>评级: {{ state.enemy.threat_type }}</div>
-                <div>基础攻击力: {{ state.enemy.attack }}</div>
-            </div>
-            <div class="boss-item" style="border-top: 1px dashed #333; padding-top: 10px;">
-                <div class="highlight">[核心机制]</div>
-                <div style="color: #bbb; line-height: 1.5;">
-                    {{ mechanics }}
+        <div class="sidebar-title">>>> 情报分析树</div>
+        <div class="list-container">
+            {% if state.screen == 'hub' %}
+                <div style="font-weight: bold; margin-bottom: 8px; font-size: 0.9em; color: #FF3333;">[ 活跃目标溯源 ]</div>
+                {% for b_id, boss in boss_db.items() %}
+                    <div class="list-item" style="border-color: #331111;">
+                        <div class="item-header">
+                            <span class="boss-name">{{ b_id }}</span>
+                            <form action="/select_target" method="POST" style="margin:0;">
+                                <input type="hidden" name="boss_id" value="{{ b_id }}">
+                                <button type="submit" class="sm-btn">反查对战</button>
+                            </form>
+                        </div>
+                        <div style="color: #aaa; margin-top: 3px; font-size: 0.9em;">奖励EXP: {{ boss.exp }}</div>
+                        <div style="color: #666; font-size: 0.85em; margin-top: 3px; line-height: 1.3;">
+                            可能捕获:
+                            {% for drop in boss.drops %}
+                                {{ skill_db[drop.id].name }}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% elif state.screen == 'battle' and state.enemy %}
+                <div class="boss-item">
+                    <div class="boss-name" style="font-size: 1.1em;">机制锁定: {{ state.enemy.name }}</div>
+                    <div style="margin-top: 5px; color: #888;">实体架构: {{ state.enemy.threat_type }}</div>
                 </div>
-            </div>
-        {% else %}
-            <div style="text-align: center; color: #555;">[暂无交战目标]</div>
-        {% endif %}
+                <div class="boss-item" style="border-top: 1px dashed #1f4216; padding-top: 12px;">
+                    <div style="color: #FFCC00; font-weight: bold; margin-bottom: 5px;">[ 溯源特征检测 ]</div>
+                    <div style="color: #bbb; line-height: 1.5; font-size: 0.9em;">
+                        {{ mechanics }}
+                    </div>
+                </div>
+            {% else %}
+                <div style="text-align: center; color: #335533; margin: auto;">[ 扫描仪空闲 ]</div>
+            {% endif %}
+        </div>
     </div>
 </div>
 
 <script>
+    // 基础打字机渲染器
     async function typeWriterEffect(element, text, speed) {
         element.innerHTML = '';
         let i = 0;
         return new Promise(resolve => {
             function type() {
                 if (i < text.length) {
+                    // 替换自定义文本中的换行指示符
                     if (text.charAt(i) === '\\' && text.charAt(i+1) === 'n') {
                         element.innerHTML += '<br><br>';
                         i += 2;
@@ -207,11 +427,10 @@
                         i++;
                     }
 
-                    // 【UI修复】让战斗记录框自动滚动
+                    // 容器溢出时自动高精准向下追踪滚动
                     let logBox = document.getElementById("logBox");
                     if(logBox) logBox.scrollTop = logBox.scrollHeight;
 
-                    // 【UI修复】让剧情介绍框自动滚动
                     let introBox = document.getElementById("intro-box");
                     if(introBox) introBox.scrollTop = introBox.scrollHeight;
 
@@ -224,23 +443,26 @@
         });
     }
 
+    // 多流异步打字调度大脑
     async function runTypewriters() {
         const elements = document.querySelectorAll('.typewriter-text');
         for (let el of elements) {
             const text = el.getAttribute('data-text');
-            const speed = document.getElementById('intro-box') ? 30 : 10;
+            // 引导剧情由于字数偏多，设置为 25ms 沉浸体验；战斗面板最新反馈极速 8ms 打印
+            const speed = document.getElementById('intro-box') ? 25 : 8;
             await typeWriterEffect(el, text, speed);
             el.classList.remove('typewriter-text');
         }
 
+        // 剧情打字渲染完成后解除对“进入控制中心”按钮的隐藏
         const startBtn = document.getElementById('start-btn');
         if (startBtn) startBtn.style.display = 'inline-block';
     }
 
+    // 网页加载时注册滚动监听与渲染
     window.onload = function() {
         let logBox = document.getElementById("logBox");
         if(logBox) logBox.scrollTop = logBox.scrollHeight;
-
         runTypewriters();
     };
 </script>

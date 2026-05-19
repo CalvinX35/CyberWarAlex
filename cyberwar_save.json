@@ -1,0 +1,31 @@
+{
+    "level": 1,
+    "exp": 80,
+    "hp": 100,
+    "max_hp": 100,
+    "mp": 0,
+    "max_mp": 50,
+    "attack": 15,
+    "defense": 5,
+    "crit_rate": 0.1,
+    "max_skill_slots": 3,
+    "unlocked_skills": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+    ],
+    "equipped_skills": [
+        "s2",
+        "s3",
+        "s1"
+    ],
+    "inventory": {
+        "patch": {
+            "name": "应急补丁",
+            "count": 2,
+            "effect": "heal",
+            "value": 30
+        }
+    }
+}
