@@ -1,9 +1,9 @@
 {
     "level": 1,
-    "exp": 80,
+    "exp": 0,
     "hp": 100,
     "max_hp": 100,
-    "mp": 0,
+    "mp": 20,
     "max_mp": 50,
     "attack": 15,
     "defense": 5,
@@ -12,13 +12,12 @@
     "unlocked_skills": [
         "s1",
         "s2",
-        "s3",
-        "s5"
+        "s3"
     ],
     "equipped_skills": [
+        "s1",
         "s2",
-        "s3",
-        "s1"
+        "s3"
     ],
     "inventory": {
         "patch": {
@@ -26,6 +25,12 @@
             "count": 2,
             "effect": "heal",
             "value": 30
+        },
+        "overclock": {
+            "name": "过载核心",
+            "count": 1,
+            "effect": "mp",
+            "value": 25
         }
     }
 }
