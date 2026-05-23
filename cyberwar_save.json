@@ -1,0 +1,36 @@
+{
+    "level": 1,
+    "exp": 0,
+    "hp": 100,
+    "max_hp": 100,
+    "mp": 30,
+    "max_mp": 50,
+    "attack": 15,
+    "defense": 5,
+    "crit_rate": 0.1,
+    "max_skill_slots": 3,
+    "unlocked_skills": [
+        "s1",
+        "s2",
+        "s3"
+    ],
+    "equipped_skills": [
+        "s1",
+        "s2",
+        "s3"
+    ],
+    "inventory": {
+        "patch": {
+            "name": "Emergency Patch",
+            "count": 2,
+            "effect": "heal",
+            "value": 30
+        },
+        "overclock": {
+            "name": "Overclock Core",
+            "count": 1,
+            "effect": "mp",
+            "value": 25
+        }
+    }
+}

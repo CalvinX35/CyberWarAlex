@@ -1,4 +1,0 @@
-Name,HP,Attack,Defense,Type
-Trojan.Stealth,40,12,2,Trojan
-Ransomware.Crypto,60,18,5,Ransomware
-DDoS_Botnet,90,8,10,DDoS
