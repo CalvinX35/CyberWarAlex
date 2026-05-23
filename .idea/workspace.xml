@@ -4,15 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e4b001be-07ac-49bd-93b7-102a783946e9" name="Changes" comment="version W2: 更新了网页版的游戏机制，加入了攻击，增益，防御，治疗四大类技能，增加了玩家暴击率暴击伤害属性，增加了攻击吸血属性。加入了“理智”机制，加入了技能掉落机制，加入了技能栏机制，技能携带数随等级提升提升，加入了经验机制。">
+    <list default="true" id="e4b001be-07ac-49bd-93b7-102a783946e9" name="Changes" comment="version W2.1: 修复了战斗途中能够卸载技能的bug，增加了理智没使用完时提前结束战斗的提醒，优化了boss生成代码的设计增加其拓展性，新增了返回初始界面入口，能够随时开始新游戏">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cyberwar_save.json" beforeDir="false" afterPath="$PROJECT_DIR$/cyberwar_save.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/engine.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/entities.py" beforeDir="false" afterPath="$PROJECT_DIR$/entities.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/threat_database.csv" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -135,7 +132,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1779171445699</updated>
-      <workItem from="1779171446732" duration="14331000" />
+      <workItem from="1779171446732" duration="20970000" />
     </task>
     <task id="LOCAL-00001" summary="version 1: 终端版的第一版，如果网站版开发遇到麻烦则最终采用这一版">
       <option name="closed" value="true" />
@@ -161,7 +158,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779178083523</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="version W2.1: 修复了战斗途中能够卸载技能的bug，增加了理智没使用完时提前结束战斗的提醒，优化了boss生成代码的设计增加其拓展性，新增了返回初始界面入口，能够随时开始新游戏">
+      <option name="closed" value="true" />
+      <created>1779262702718</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1779262702718</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -182,10 +187,11 @@
     <MESSAGE value="version 1: 终端版的第一版，如果网站版开发遇到麻烦则最终采用这一版" />
     <MESSAGE value="version W1: 网页版基本完成，还需要很多改进和完善，以及游戏难度和机制需要重新平衡，难度过高" />
     <MESSAGE value="version W2: 更新了网页版的游戏机制，加入了攻击，增益，防御，治疗四大类技能，增加了玩家暴击率暴击伤害属性，增加了攻击吸血属性。加入了“理智”机制，加入了技能掉落机制，加入了技能栏机制，技能携带数随等级提升提升，加入了经验机制。" />
-    <option name="LAST_COMMIT_MESSAGE" value="version W2: 更新了网页版的游戏机制，加入了攻击，增益，防御，治疗四大类技能，增加了玩家暴击率暴击伤害属性，增加了攻击吸血属性。加入了“理智”机制，加入了技能掉落机制，加入了技能栏机制，技能携带数随等级提升提升，加入了经验机制。" />
+    <MESSAGE value="version W2.1: 修复了战斗途中能够卸载技能的bug，增加了理智没使用完时提前结束战斗的提醒，优化了boss生成代码的设计增加其拓展性，新增了返回初始界面入口，能够随时开始新游戏" />
+    <option name="LAST_COMMIT_MESSAGE" value="version W2.1: 修复了战斗途中能够卸载技能的bug，增加了理智没使用完时提前结束战斗的提醒，优化了boss生成代码的设计增加其拓展性，新增了返回初始界面入口，能够随时开始新游戏" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/cyber_war_alex$app.coverage" NAME="app Coverage Results" MODIFIED="1779262133683" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/cyber_war_alex$app.coverage" NAME="app Coverage Results" MODIFIED="1779563893196" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/cyber_war_alex$main.coverage" NAME="main Coverage Results" MODIFIED="1779171736713" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/cyber_war_alex$gui_main.coverage" NAME="gui_main Coverage Results" MODIFIED="1779172242812" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/cyber_war_alex$entities.coverage" NAME="entities Coverage Results" MODIFIED="1779171729744" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />

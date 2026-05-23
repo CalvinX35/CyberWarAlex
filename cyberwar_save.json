@@ -3,7 +3,7 @@
     "exp": 0,
     "hp": 100,
     "max_hp": 100,
-    "mp": 20,
+    "mp": 30,
     "max_mp": 50,
     "attack": 15,
     "defense": 5,
@@ -21,13 +21,13 @@
     ],
     "inventory": {
         "patch": {
-            "name": "应急补丁",
+            "name": "Emergency Patch",
             "count": 2,
             "effect": "heal",
             "value": 30
         },
         "overclock": {
-            "name": "过载核心",
+            "name": "Overclock Core",
             "count": 1,
             "effect": "mp",
             "value": 25

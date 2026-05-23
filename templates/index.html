@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>CyberWar: Alex - 战术控制中心</title>
+    <title>CyberWar: Alex - Tactical Control Center</title>
     <style>
         body {
             background-color: #05080c;
@@ -24,7 +24,7 @@
             max-width: 100%;
         }
 
-        /* 侧边栏通用样式 */
+        /* 侧边栏通用样式 / Sidebar general styles */
         .sidebar {
             border: 1px solid #1f4216;
             background-color: #020406;
@@ -49,7 +49,7 @@
         .boss-name { color: #FF3333; font-weight: bold; }
         .highlight { color: #FFCC00; }
 
-        /* 中间主屏幕样式 */
+        /* 中间主屏幕样式 / Main screen styles */
         .main-screen {
             border: 2px solid #4af626;
             padding: 25px;
@@ -68,7 +68,7 @@
             background-color: #030508; border: 1px solid #1f4216;
         }
 
-        /* 按钮通用样式 */
+        /* 按钮通用样式 / Button general styles */
         .menu-btn, .action-btn {
             background: transparent; color: #4af626; border: 2px solid #4af626;
             padding: 12px 25px; font-size: 1em; cursor: pointer; margin: 8px;
@@ -81,21 +81,21 @@
             border-color: #223322 !important; color: #225522 !important; cursor: not-allowed;
         }
 
-        /* 战斗头部信息面板 */
+        /* 战斗头部信息面板 / Combat header information panel */
         .header { display: flex; justify-content: space-between; border-bottom: 1px dashed #1f4216; padding-bottom: 12px; margin-bottom: 15px; }
         .status-block { font-size: 0.95em; line-height: 1.4; }
         .stat-line { margin: 2px 0; }
         .sanity-dot { display: inline-block; width: 12px; height: 12px; background-color: #4af626; margin-right: 5px; box-shadow: 0 0 5px #4af626; }
         .sanity-dot.empty { background-color: #223322; box-shadow: none; }
 
-        /* 战斗记录输出区 */
+        /* 战斗记录输出区 / Combat log output area */
         .log-screen { flex-grow: 1; height: 320px; overflow-y: auto; padding: 12px; margin-bottom: 15px; border: 1px solid #1f4216; background-color: #010203; }
         .log-line { margin: 5px 0; line-height: 1.5; font-size: 0.95em; }
         .log-player { color: #00A2FF; }
         .log-enemy { color: #FF3333; }
         .log-system { color: #FFCC00; }
 
-        /* 技能交互列表区域 */
+        /* 技能交互列表区域 / Skill interaction list area */
         .battle-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
         .btn {
             background-color: #111; color: #4af626; border: 1px solid #4af626;
@@ -112,11 +112,11 @@
         .sm-btn.danger { color: #FF3333; border-color: #FF3333; }
         .sm-btn.danger:hover:not(:disabled) { background: #FF3333; color: #000; }
 
-        /* 经验值进度条 */
+        /* 经验值进度条 / Experience progress bar */
         .exp-bar-bg { background-color: #112211; width: 100%; height: 8px; margin-top: 5px; border-radius: 4px; overflow: hidden; }
         .exp-bar-fill { background-color: #00A2FF; height: 100%; transition: width 0.3s; }
 
-        /* 滚动条美化 */
+        /* 滚动条美化 / Scrollbar styling */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #000; }
         ::-webkit-scrollbar-thumb { background: #1f4216; }
@@ -128,23 +128,23 @@
 <div class="game-container">
 
     <div class="sidebar">
-        <div class="sidebar-title">>>> Alex 核心库</div>
+        <div class="sidebar-title">>>> Alex Core Lib</div>
         {% if state.player %}
             <div style="margin-bottom: 15px; font-size: 0.9em;">
-                <div>安全授权等级: <span style="color: #00A2FF; font-weight: bold;">Lv.{{ state.player.level }}</span></div>
+                <div>Security Auth Level: <span style="color: #00A2FF; font-weight: bold;">Lv.{{ state.player.level }}</span></div>
                 <div style="color: #888;">EXP: {{ state.player.exp }} / {{ state.player.level * 100 }}</div>
                 <div class="exp-bar-bg">
                     <div class="exp-bar-fill" style="width: {{ (state.player.exp / (state.player.level * 100)) * 100 }}%;"></div>
                 </div>
-                <div style="margin-top: 5px; color: #888;">负载: {{ state.player.equipped_skills | length }} / {{ state.player.max_skill_slots }}</div>
+                <div style="margin-top: 5px; color: #888;">Load: {{ state.player.equipped_skills | length }} / {{ state.player.max_skill_slots }}</div>
 
                 <div style="margin-top: 8px; border-top: 1px dashed #223322; padding-top: 5px;">
-                    硬件储备: <span class="highlight">补丁*{{ state.player.inventory['patch']['count'] }}</span> |
-                    <span style="color: #00A2FF;">核心*{{ state.player.inventory['overclock']['count'] }}</span>
+                    Hardware Reserve: <span class="highlight">Patch*{{ state.player.inventory['patch']['count'] }}</span> |
+                    <span style="color: #00A2FF;">Core*{{ state.player.inventory['overclock']['count'] }}</span>
                 </div>
             </div>
 
-            <div style="font-weight: bold; margin-bottom: 5px; font-size: 0.9em; color: #FFCC00;">[ 逆向编译协议库 ]</div>
+            <div style="font-weight: bold; margin-bottom: 5px; font-size: 0.9em; color: #FFCC00;">[ Reverse-Compiled Protocol DB ]</div>
             <div class="list-container">
                 {% for s_id in state.player.unlocked_skills %}
                     {% set skill = skill_db[s_id] %}
@@ -154,22 +154,22 @@
                             {% if s_id in state.player.equipped_skills %}
                                 <form action="/equip_skill" method="POST" style="margin:0;">
                                     <input type="hidden" name="skill_id" value="{{ s_id }}">
-                                    <button type="submit" name="action" value="unequip" class="sm-btn danger" {% if state.screen == 'battle' %}disabled{% endif %}>卸载</button>
+                                    <button type="submit" name="action" value="unequip" class="sm-btn danger" {% if state.screen == 'battle' %}disabled{% endif %}>Unequip</button>
                                 </form>
                             {% else %}
                                 <form action="/equip_skill" method="POST" style="margin:0;">
                                     <input type="hidden" name="skill_id" value="{{ s_id }}">
                                     <button type="submit" name="action" value="equip" class="sm-btn"
-                                        {% if state.player.equipped_skills | length >= state.player.max_skill_slots or state.screen == 'battle' %}disabled{% endif %}>装配</button>
+                                        {% if state.player.equipped_skills | length >= state.player.max_skill_slots or state.screen == 'battle' %}disabled{% endif %}>Equip</button>
                                 </form>
                             {% endif %}
                         </div>
-                        <div style="color: #888; font-size: 0.9em; margin-top: 2px;">消耗: {{ skill.mp_cost }}M | {{ skill.desc }}</div>
+                        <div style="color: #888; font-size: 0.9em; margin-top: 2px;">Cost: {{ skill.mp_cost }}M | {{ skill.desc }}</div>
                     </div>
                 {% endfor %}
             </div>
         {% else %}
-            <div style="text-align: center; color: #335533; margin: auto;">[ 等待系统矩阵上线 ]</div>
+            <div style="text-align: center; color: #335533; margin: auto;">[ Awaiting System Matrix ]</div>
         {% endif %}
     </div>
 
@@ -180,9 +180,9 @@
             <div class="game-title">CyberWar: Alex</div>
             <div style="color: #335533; margin-bottom: 60px; letter-spacing: 4px;">MediShield Core AI Interface</div>
             <form action="/menu_action" method="POST">
-                <button type="submit" name="action" value="new_game" class="menu-btn">加载全新安全阵列 (New Game)</button><br>
+                <button type="submit" name="action" value="new_game" class="menu-btn">Initialize New Security Array (New Game)</button><br>
                 <button type="submit" name="action" value="load_game" class="menu-btn" {% if not has_save %}disabled{% endif %}>
-                    同步历史记忆核心 (Load Game)
+                    Sync History Memory Core (Load Game)
                 </button>
             </form>
         </div>
@@ -190,33 +190,33 @@
 
         {% if state.screen == 'intro' %}
         <div class="center-content">
-            <div class="sidebar-title">Alex 固件初始化引导</div>
+            <div class="sidebar-title">Alex Firmware Initialization Guide</div>
             <div class="intro-text" id="intro-box">
-                <span class="typewriter-text" data-text="> 引导序列启动...\n> 当前年份: 2026。\n> 在本世代，医疗物联网(IoMT)数据已沦为暗网交易所最火热的筹码。\n> 欢迎上线，ALEX。\n> 你是由 MediShield 医疗安全机构部署的最高阶战略防御系统。\n> 你的核心指令：誓死守护底层数据库中数千万患者的生物高维加密特征。\n> [核心警报]：外部网关检测到零日漏洞的大规模非法利用。\n> 敌对恶意代码洪流正全面涌向防御外壳。\n> 锁死端口。清除威胁。祝你好运，Alex。"></span>
+                <span class="typewriter-text" data-text="> Booting Sequence...\n> Current Year: 2026.\n> In this generation, Internet of Medical Things (IoMT) data has become the hottest chips on dark web exchanges.\n> Welcome online, ALEX.\n> You are the high-level strategic defense system deployed by the MediShield medical security agency.\n> Your core directive: Defend the biological high-dimensional encrypted features of tens of millions of patients in the underlying database to the death.\n> [Core Alert]: Mass illegal exploitation of zero-day vulnerabilities detected at the external gateway.\n> A flood of hostile malicious codes is swarming towards the defensive shell.\n> Lockdown ports. Purge threats. Good luck, Alex."></span>
             </div>
             <form action="/skip_intro" method="POST">
-                <button type="submit" class="menu-btn" id="start-btn" style="display: none;">[ 构建端口防御阵列 ]</button>
+                <button type="submit" class="menu-btn" id="start-btn" style="display: none;">[ Construct Port Defenses ]</button>
             </form>
         </div>
         {% endif %}
 
         {% if state.screen == 'hub' %}
         <div class="center-content">
-            <div class="game-title" style="font-size: 2.2em; margin-bottom: 10px;">安全控制中心 (HUB)</div>
-            <p style="color: #888; margin-bottom: 30px;">威胁清洗完毕。Alex 处于挂起待机状态。可在左侧配置协议，右侧选择反查追踪目标。</p>
+            <div class="game-title" style="font-size: 2.2em; margin-bottom: 10px;">Security Control Center (HUB)</div>
+            <p style="color: #888; margin-bottom: 30px;">Threats purged. Alex is in standby mode. Configure protocols on the left, select target to trace on the right.</p>
             <div style="border: 1px dashed #1f4216; padding: 20px; display: inline-block; background-color: #030508; margin-bottom: 20px;">
-                <div style="color: #00A2FF; font-weight: bold; margin-bottom: 8px;">[ 当前作战配置 ]</div>
+                <div style="color: #00A2FF; font-weight: bold; margin-bottom: 8px;">[ Current Combat Loadout ]</div>
                 {% for s_id in state.player.equipped_skills %}
                     <span style="border: 1px solid #00A2FF; padding: 3px 8px; margin: 0 5px; font-size: 0.9em;">
                         {{ skill_db[s_id].name }}
                     </span>
                 {% else %}
-                    <span style="color: #FF3333;">未装备任何安全协议！请在左侧点击装配。</span>
+                    <span style="color: #FF3333;">No security protocol equipped! Please equip on the left.</span>
                 {% endfor %}
             </div><br>
 
             <form action="/return_to_menu" method="POST" style="margin-top: 10px;">
-                <button type="submit" class="action-btn" style="border-color: #666; color: #666;">[ 断开网络/同步主菜单 ]</button>
+                <button type="submit" class="action-btn" style="border-color: #666; color: #666;">[ Disconnect Network/Sync Main Menu ]</button>
             </form>
         </div>
         {% endif %}
@@ -224,17 +224,17 @@
         {% if state.screen == 'battle' %}
         <div class="header">
             <div class="status-block" style="color: #00A2FF;">
-                <div style="font-weight: bold; font-size: 1.1em;">[ 玩家 : {{ state.player.name }} ]</div>
-                <div class="stat-line">完整度(HP): {{ state.player.hp | int }} / {{ state.player.max_hp }}</div>
-                <div class="stat-line">算力值(MP): {{ state.player.mp }} / {{ state.player.max_mp }}</div>
-                <div class="stat-line" style="color: #888;">基础ATK: {{ state.player.attack }} | 基础DEF: {{ state.player.defense }}</div>
+                <div style="font-weight: bold; font-size: 1.1em;">[ Player : {{ state.player.name }} ]</div>
+                <div class="stat-line">Integrity (HP): {{ state.player.hp | int }} / {{ state.player.max_hp }}</div>
+                <div class="stat-line">Comp Power (MP): {{ state.player.mp }} / {{ state.player.max_mp }}</div>
+                <div class="stat-line" style="color: #888;">Base ATK: {{ state.player.attack }} | Base DEF: {{ state.player.defense }}</div>
                 <div style="color: #FFCC00; font-size: 0.8em; margin-top: 2px;">
-                    {% if state.player.status_effects %}异常挂载: {{ state.player.status_effects.keys() | list | join(', ') }}{% endif %}
+                    {% if state.player.status_effects %}Anomaly: {{ state.player.status_effects.keys() | list | join(', ') }}{% endif %}
                 </div>
             </div>
 
             <div style="text-align: center; margin-top: 10px;">
-                <div style="font-size: 0.8em; color: #FFCC00; margin-bottom: 4px; font-weight: bold;">理智阈值 (AP)</div>
+                <div style="font-size: 0.8em; color: #FFCC00; margin-bottom: 4px; font-weight: bold;">Sanity Threshold (AP)</div>
                 <div>
                     {% for i in range(state.player.max_sanity) %}
                         <span class="sanity-dot {% if i >= state.player.sanity %}empty{% endif %}"></span>
@@ -243,11 +243,11 @@
             </div>
 
             <div class="status-block" style="text-align: right; color: #FF3333;">
-                <div style="font-weight: bold; font-size: 1.1em;">[ 入侵源 : {{ state.enemy.name if state.enemy.is_alive() else 'WIPED' }} ]</div>
-                <div class="stat-line">核心完整度: {{ state.enemy.hp | int if state.enemy.hp > 0 else 0 }} / {{ state.enemy.max_hp }}</div>
-                <div class="stat-line" style="color: #888;">入侵ATK: {{ state.enemy.attack }} | 坚固DEF: {{ state.enemy.defense }}</div>
+                <div style="font-weight: bold; font-size: 1.1em;">[ Invader : {{ state.enemy.name if state.enemy.is_alive() else 'WIPED' }} ]</div>
+                <div class="stat-line">Core Integrity: {{ state.enemy.hp | int if state.enemy.hp > 0 else 0 }} / {{ state.enemy.max_hp }}</div>
+                <div class="stat-line" style="color: #888;">Invade ATK: {{ state.enemy.attack }} | Sturdy DEF: {{ state.enemy.defense }}</div>
                 <div style="color: #FFCC00; font-size: 0.8em; margin-top: 2px;">
-                    {% if state.enemy.status_effects %}负载状态: {{ state.enemy.status_effects.keys() | list | join(', ') }}{% endif %}
+                    {% if state.enemy.status_effects %}Load Status: {{ state.enemy.status_effects.keys() | list | join(', ') }}{% endif %}
                 </div>
             </div>
         </div>
@@ -274,22 +274,22 @@
 
                     <button type="submit" name="action_code" value="patch" class="btn" style="border-color: #FFCC00; color: #FFCC00;"
                         {% if state.player.sanity <= 0 or state.player.inventory['patch']['count'] <= 0 %}disabled{% endif %}>
-                        P. 修复补丁 (余:{{ state.player.inventory['patch']['count'] }})
+                        P. Repair Patch (Left: {{ state.player.inventory['patch']['count'] }})
                     </button>
                     <button type="submit" name="action_code" value="overclock" class="btn" style="border-color: #00A2FF; color: #00A2FF;"
                         {% if state.player.sanity <= 0 or state.player.inventory['overclock']['count'] <= 0 %}disabled{% endif %}>
-                        O. 过载核心 (余:{{ state.player.inventory['overclock']['count'] }})
+                        O. Overclock Core (Left: {{ state.player.inventory['overclock']['count'] }})
                     </button>
                 </form>
 
                 <form action="/end_turn" method="POST" style="margin: 0;" id="end-turn-form">
                     <button type="button" class="btn" style="border-color: #ffffff; color: #ffffff;" onclick="confirmEndTurn({{ state.player.sanity }})">
-                        [ 交付周期数据/结束回合 ]
+                        [ Submit Cycle Data/End Turn ]
                     </button>
                 </form>
             {% else %}
                 <form action="/return_to_hub" method="POST" style="margin: 0;">
-                    <button type="submit" class="menu-btn" style="border-color: #FFCC00; color: #FFCC00;">[ 战术断开连接 / 返回基地 ]</button>
+                    <button type="submit" class="menu-btn" style="border-color: #FFCC00; color: #FFCC00;">[ Tactical Disconnect / Return to Base ]</button>
                 </form>
             {% endif %}
         </div>
@@ -297,22 +297,22 @@
     </div>
 
     <div class="sidebar">
-        <div class="sidebar-title">>>> 情报分析树</div>
+        <div class="sidebar-title">>>> Intel Analysis Tree</div>
         <div class="list-container">
             {% if state.screen == 'hub' %}
-                <div style="font-weight: bold; margin-bottom: 8px; font-size: 0.9em; color: #FF3333;">[ 活跃目标溯源 ]</div>
+                <div style="font-weight: bold; margin-bottom: 8px; font-size: 0.9em; color: #FF3333;">[ Active Target Trace ]</div>
                 {% for b_id, boss in boss_db.items() %}
                     <div class="list-item" style="border-color: #331111;">
                         <div class="item-header">
                             <span class="boss-name">{{ b_id }}</span>
                             <form action="/select_target" method="POST" style="margin:0;">
                                 <input type="hidden" name="boss_id" value="{{ b_id }}">
-                                <button type="submit" class="sm-btn">反查对战</button>
+                                <button type="submit" class="sm-btn">Engage Target</button>
                             </form>
                         </div>
-                        <div style="color: #aaa; margin-top: 3px; font-size: 0.9em;">奖励EXP: {{ boss.exp }}</div>
+                        <div style="color: #aaa; margin-top: 3px; font-size: 0.9em;">Reward EXP: {{ boss.exp }}</div>
                         <div style="color: #666; font-size: 0.82em; margin-top: 3px; line-height: 1.3;">
-                            可能产出:
+                            Possible Drops:
                             {% for drop in boss.drops %}
                                 {{ skill_db[drop.id].name }}
                             {% endfor %}
@@ -321,24 +321,24 @@
                 {% endfor %}
             {% elif state.screen == 'battle' and state.enemy %}
                 <div class="boss-item">
-                    <div class="boss-name" style="font-size: 1.1em;">机制锁定: {{ state.enemy.name }}</div>
-                    <div style="margin-top: 5px; color: #888;">实体架构: {{ state.enemy.threat_type }}</div>
+                    <div class="boss-name" style="font-size: 1.1em;">Mechanic Lock: {{ state.enemy.name }}</div>
+                    <div style="margin-top: 5px; color: #888;">Entity Arch: {{ state.enemy.threat_type }}</div>
                 </div>
                 <div class="boss-item" style="border-top: 1px dashed #1f4216; padding-top: 12px;">
-                    <div style="color: #FFCC00; font-weight: bold; margin-bottom: 5px;">[ 溯源特征检测 ]</div>
+                    <div style="color: #FFCC00; font-weight: bold; margin-bottom: 5px;">[ Trace Feature Detection ]</div>
                     <div style="color: #bbb; line-height: 1.5; font-size: 0.9em;">
                         {{ mechanics }}
                     </div>
                 </div>
             {% else %}
-                <div style="text-align: center; color: #335533; margin: auto;">[ 扫描仪空闲 ]</div>
+                <div style="text-align: center; color: #335533; margin: auto;">[ Scanner Idle ]</div>
             {% endif %}
         </div>
     </div>
 </div>
 
 <script>
-    // 打字机核心引擎
+    // 打字机核心引擎 / Core typewriter engine
     async function typeWriterEffect(element, text, speed) {
         element.innerHTML = '';
         let i = 0;
@@ -365,7 +365,7 @@
         });
     }
 
-    // 调度执行打字机
+    // 调度执行打字机 / Dispatch and run typewriter effect
     async function runTypewriters() {
         const elements = document.querySelectorAll('.typewriter-text');
         for (let el of elements) {
@@ -378,10 +378,10 @@
         if (startBtn) startBtn.style.display = 'inline-block';
     }
 
-    // 【新增】理智防误触拦截逻辑
+    // 【新增】理智防误触拦截逻辑 / [New] Interception logic to prevent accidental AP spend
     function confirmEndTurn(sanity) {
         if (sanity > 0) {
-            if (confirm("系统检测到您当前还有 " + sanity + " 点理智 (AP) 未消耗。\n\n确定要结束当前操作周期吗？")) {
+            if (confirm("System detected you still have " + sanity + " unspent Sanity (AP).\n\nAre you sure you want to end the current operation cycle?")) {
                 document.getElementById('end-turn-form').submit();
             }
         } else {
